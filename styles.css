@@ -964,7 +964,8 @@ a:hover .more svg { transform: translateX(4px); }
 
 /* ---------- Values, stats, bios ---------- */
 .value-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-.value-grid article { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 22px; border-top: 4px solid var(--red); }
+.value-grid article { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 22px; }
+.value-grid article::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--red); margin-bottom: 14px; }
 .value-grid h3 { font-size: 1.15rem; }
 .value-grid p { margin: 0; color: var(--ink-soft); font-size: .96rem; }
 .stat-stack { display: grid; gap: 14px; }
