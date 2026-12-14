@@ -115,10 +115,48 @@
     </div>
   </section>
 
+  <!-- DRONE TOURS: Campbell's own footage, hosted by their marketing agency's video player.
+       Next version: host the original MP4 files and use a custom branded player (silent looping previews, captions). -->
+  <section class="section drone" id="drone" aria-labelledby="drone-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="drone-title">Fly over a finished roof.</h2>
+        <p class="lede">Drone footage of tile and stone-coated steel roofs Campbell installed. Tap one to watch.</p>
+      </div>
+      <div class="drone-grid">
+        <button type="button" class="drone-card feature" data-embed="https://videos.peakdigitalstrategy.com/watch/MTg0ODAzNg==?fallback=true" data-title="Slate-look tile roof, video 1" aria-label="Play drone video: Slate-look tile roof, video 1, 44 sec">
+          <img src="https://s3.amazonaws.com/spotlightr-output/104772/1753767493910.jpg" alt="" loading="lazy">
+          <span class="drone-shade" aria-hidden="true"></span>
+          <span class="drone-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+          <span class="drone-meta" aria-hidden="true"><span class="drone-tag">Tile</span><strong>Slate-look tile roof</strong><span class="drone-sub">Drone tour · Video 1 · 44 sec</span></span>
+        </button>
+        <button type="button" class="drone-card" data-embed="https://videos.peakdigitalstrategy.com/watch/MTg0ODAzNQ==?fallback=true" data-title="Slate-look tile roof, video 2" aria-label="Play drone video: Slate-look tile roof, video 2, 35 sec">
+          <img src="https://s3.amazonaws.com/spotlightr-output/104772/1753767462205.jpg" alt="" loading="lazy">
+          <span class="drone-shade" aria-hidden="true"></span>
+          <span class="drone-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+          <span class="drone-meta" aria-hidden="true"><span class="drone-tag">Tile</span><strong>Slate-look tile roof</strong><span class="drone-sub">Drone tour · Video 2 · 35 sec</span></span>
+        </button>
+        <button type="button" class="drone-card" data-embed="https://videos.peakdigitalstrategy.com/watch/MTg0ODAzNA==?fallback=true" data-title="Stone-coated steel roof, video 1" aria-label="Play drone video: Stone-coated steel roof, video 1, 30 sec">
+          <img src="https://s3.amazonaws.com/spotlightr-output/104772/1753767442422.jpg" alt="" loading="lazy">
+          <span class="drone-shade" aria-hidden="true"></span>
+          <span class="drone-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+          <span class="drone-meta" aria-hidden="true"><span class="drone-tag">Stone-coated steel</span><strong>Stone-coated steel roof</strong><span class="drone-sub">Drone tour · Video 1 · 30 sec</span></span>
+        </button>
+        <button type="button" class="drone-card" data-embed="https://videos.peakdigitalstrategy.com/watch/MTg0ODAzMw==?fallback=true" data-title="Stone-coated steel roof, video 2" aria-label="Play drone video: Stone-coated steel roof, video 2, 21 sec">
+          <img src="https://s3.amazonaws.com/spotlightr-output/104772/1753767411818.jpg" alt="" loading="lazy">
+          <span class="drone-shade" aria-hidden="true"></span>
+          <span class="drone-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+          <span class="drone-meta" aria-hidden="true"><span class="drone-tag">Stone-coated steel</span><strong>Stone-coated steel roof</strong><span class="drone-sub">Drone tour · Video 2 · 21 sec</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="gallery-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="gallery-title">Tap any photo to see it larger.</h2>
+        <h2 id="gallery-title">Photos of recent roofs.</h2>
+        <p class="lede">Tap any photo to see it larger.</p>
       </div>
       <div class="mosaic mosaic-full">
         <button type="button" class="tile w2 h2" data-full="img/tile-red.jpg"><img src="img/tile-red.jpg" alt="Red tile roof on a two-story home among pine trees" loading="lazy"></button>
@@ -229,6 +267,15 @@
     </div>
   </div>
 </div>
+
+<dialog class="cinema" id="cinema" aria-labelledby="cinema-title">
+  <div class="cinema-top">
+    <h2 id="cinema-title">Video</h2>
+    <button type="button" class="cinema-close" data-cinema-close><svg aria-hidden="true" width="22" height="22"><use href="#i-x"/></svg>Close</button>
+  </div>
+  <div class="cinema-frame" id="cinema-frame"></div>
+  <p class="cinema-note">Want a free inspection of your own roof? <a href="book.html">Book online</a> or call <a href="tel:+17195739395">719-573-9395</a>.</p>
+</dialog>
 
 <dialog class="lightbox" id="lightbox" aria-label="Photo">
   <button type="button" class="lightbox-close" data-close><svg aria-hidden="true" width="20" height="20"><use href="#i-x"/></svg>Close</button>

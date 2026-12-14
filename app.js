@@ -353,3 +353,27 @@ document.querySelectorAll('.video[data-yt]').forEach(v => {
     f.focus();
   });
 });
+
+/* ---------- Cinema player for the drone videos ---------- */
+(() => {
+  const dlg = document.getElementById('cinema');
+  if (!dlg) return;
+  const frame = document.getElementById('cinema-frame');
+  const title = document.getElementById('cinema-title');
+  let opener = null;
+  const close = () => { frame.replaceChildren(); if (dlg.open) dlg.close(); opener?.focus?.(); };
+  document.querySelectorAll('[data-embed]').forEach(btn => btn.addEventListener('click', () => {
+    opener = btn;
+    title.textContent = btn.dataset.title || 'Video';
+    const f = document.createElement('iframe');
+    f.src = btn.dataset.embed + '&autoplay=1';
+    f.title = btn.dataset.title || 'Video';
+    f.allow = 'autoplay; fullscreen; picture-in-picture';
+    f.allowFullscreen = true;
+    frame.replaceChildren(f);
+    dlg.showModal();
+  }));
+  dlg.querySelector('[data-cinema-close]').addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+})();

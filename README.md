@@ -10,6 +10,10 @@ To reach Campbell Roofing, call **719-573-9395** or visit their official website
 - Roofing, shingle options, gutters, insurance help, storm help, FAQ, reviews, financing, contact, and a service-area map.
 - Built to Campbell Roofing's brand guidelines (colors and type; Montserrat stands in for Gotham and for the RTCO Preizton headline face).
 
+## Next version
+
+- **Drone videos:** they play through the marketing agency's player for now. A finished site should host the original video files with a custom Campbell-branded player: silent looping previews on the cards, captions, and no third-party player.
+
 ## Sources
 
 - Wording, photos and logos come from Campbell Roofing's public website.

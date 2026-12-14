@@ -242,6 +242,15 @@ def footer(meta):
   </div>
 </div>
 
+<dialog class="cinema" id="cinema" aria-labelledby="cinema-title">
+  <div class="cinema-top">
+    <h2 id="cinema-title">Video</h2>
+    <button type="button" class="cinema-close" data-cinema-close><svg aria-hidden="true" width="22" height="22"><use href="#i-x"/></svg>Close</button>
+  </div>
+  <div class="cinema-frame" id="cinema-frame"></div>
+  <p class="cinema-note">Want a free inspection of your own roof? <a href="book.html">Book online</a> or call <a href="tel:+17195739395">719-573-9395</a>.</p>
+</dialog>
+
 <dialog class="lightbox" id="lightbox" aria-label="Photo">
   <button type="button" class="lightbox-close" data-close><svg aria-hidden="true" width="20" height="20"><use href="#i-x"/></svg>Close</button>
   <figure id="lightbox-fig" style="margin:0"></figure>
