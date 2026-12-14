@@ -1213,12 +1213,12 @@ a:hover .more svg { transform: translateX(4px); }
 .qw-head { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px; }
 .qw-head p { margin: 2px 0; font-size: .95rem; }
 .qw-head span { display: inline-block; width: 70px; color: var(--ink-soft); }
-.qw-body { padding: 6px 8px; margin: 0 -8px; border-radius: var(--radius); line-height: 1.6; }
+.qw-body { padding: 10px 12px; margin: 0 -12px; border-radius: var(--radius); line-height: 1.6; }
 .qw-body:focus { outline: 3px solid rgba(56,45,36,.2); }
 .qw-body ul, .qw-body ol { padding-left: 1.3em; }
 .qw-body li { margin-bottom: 6px; }
 .qw-sample-note { font-size: .88rem; color: var(--ink-soft); }
-.qw-fakebtn { display: inline-block; margin-left: 4px; padding: 3px 12px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: .9rem; }
+.qw-fakebtn { display: inline-block; margin-left: 4px; padding: 6px 14px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: .9rem; }
 .qw-edit-hint { font-size: .9rem; color: var(--ink-soft); margin: 10px 0 16px; }
 .qw-sent { margin: 0; padding: 14px 16px; border-radius: var(--radius); background: var(--cream-100); }
 @media (max-width: 960px) {
