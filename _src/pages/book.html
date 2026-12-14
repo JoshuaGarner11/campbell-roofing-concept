@@ -1,4 +1,4 @@
-<!--@ {"title": "Book a Free Roof Inspection", "desc": "Book a free roof inspection with Campbell Roofing in three quick steps, or call 719-573-9395.", "nav": "book"} -->
+<!--@ {"title": "Free Roof Inspection and Quote", "desc": "Ask for a free roof inspection in three quick steps. Campbell Roofing measures your roof from satellite and emails you a quote. Or call 719-573-9395.", "nav": "book", "scripts": ["leaflet"]} -->
 
   <section class="section book book-page" id="book" aria-labelledby="book-title">
     <div class="wrap">
@@ -6,21 +6,22 @@
     </div>
     <div class="wrap book-grid">
       <div class="book-aside">
-        <h1 id="book-title" class="h2">Three questions, and you're on the schedule.</h1>
-        <p class="lede">No account, no long form. Pick what happened, pick a day, tell us where you live. Our office calls to confirm.</p>
+        <h1 id="book-title" class="h2">Three questions, and your free quote is on its way.</h1>
+        <p class="lede">No account, no ladder, no waiting for a visit. Tell us what's going on and where your house is. We measure your roof from satellite and email you a quote.</p>
         <a class="call-card" href="tel:+17195739395">
           <span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
           <span><small>Prefer the phone?</small><strong>719-573-9395</strong><span>Mon–Fri, 8 am–5 pm</span></span>
         </a>
         <ul class="book-promises">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The inspection is free, with no obligation.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>You don't need to be home.</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>We never ask you to sign a contingency contract.</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Filing an insurance claim is always your decision.</span></li>
         </ul>
       </div>
 
       <div class="wizard" id="wizard">
-        <p class="demo-banner" role="note"><svg aria-hidden="true" width="20" height="20"><use href="#i-question"/></svg><span><strong>This is a design concept.</strong> The form shows how booking would work, but nothing is sent. To book a real inspection, call <a href="tel:+17195739395">719-573-9395</a>.</span></p>
+        <p class="demo-banner" role="note"><svg aria-hidden="true" width="20" height="20"><use href="#i-question"/></svg><span><strong>This is a design concept.</strong> The form shows how asking for a quote would work, but nothing is sent to Campbell. Address lookups use OpenStreetMap. To get a real quote, call <a href="tel:+17195739395">719-573-9395</a>.</span></p>
         <div class="progress" aria-hidden="true">
           <span class="progress-label" id="progress-label">Step 1 of 3</span>
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
@@ -28,8 +29,8 @@
 
         <form id="book-form" novalidate>
           <fieldset class="step is-active" data-step="1">
-            <legend><h2 class="step-title">What happened?</h2></legend>
-            <p>Choose the closest match. It helps us send the right person.</p>
+            <legend><h2 class="step-title">What's going on?</h2></legend>
+            <p>Choose the closest match. It tells us what to look for.</p>
             <div class="choice-grid" role="group" aria-label="What happened">
               <button type="button" class="choice" data-issue="Hail damage" data-key="hail" aria-pressed="false">
                 <span class="ico"><svg aria-hidden="true"><use href="#i-hail"/></svg></span>
@@ -60,50 +61,54 @@
           </fieldset>
 
           <fieldset class="step" data-step="2">
-            <legend><h2 class="step-title">When can we come by?</h2></legend>
-            <p>Pick a day and a part of the day. You don't need to be home for a roof inspection, but you're welcome to be.</p>
-            <div class="day-strip" id="day-strip" role="group" aria-label="Choose a day"></div>
-            <button type="button" class="more-days" id="more-days">Show more days</button>
-            <div class="time-row" role="group" aria-label="Choose a time of day">
-              <button type="button" class="choice" data-time="Morning (8 am–12 pm)" aria-pressed="false">
-                <span class="ico"><svg aria-hidden="true"><use href="#i-sun"/></svg></span>
-                <div><strong>Morning</strong><span>8 am to noon</span></div>
-              </button>
-              <button type="button" class="choice" data-time="Afternoon (12–5 pm)" aria-pressed="false">
-                <span class="ico"><svg aria-hidden="true"><use href="#i-sunset"/></svg></span>
-                <div><strong>Afternoon</strong><span>Noon to 5 pm</span></div>
-              </button>
+            <legend><h2 class="step-title">Where's the roof?</h2></legend>
+            <p>We look at your roof from satellite imagery first, so nobody needs to climb up to get you started.</p>
+            <div class="field" id="f-address">
+              <label for="address">Home address</label>
+              <div class="addr-row">
+                <input id="address" name="address" autocomplete="off" required>
+                <button type="button" class="btn btn-dark" id="find-house"><svg aria-hidden="true"><use href="#i-pin"/></svg>Find my house</button>
+              </div>
+              <span class="hint">Street and city is plenty. For the demo, try <button type="button" class="link-btn" id="try-office">Campbell's office address</button>.</span>
+              <span class="err">Please enter the address of the home.</span>
+            </div>
+            <p class="sat-status" id="sat-status" role="status"></p>
+            <div class="sat" id="sat" hidden>
+              <div class="sat-frame">
+                <div class="sat-map" id="sat-map" role="img" aria-label="Satellite photo of the address you entered"></div>
+                <svg class="sat-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <p class="sat-q"><strong>Is this your house?</strong> It should be right under the red pin.</p>
+              <div class="sat-btns" role="group" aria-label="Is this your house">
+                <button type="button" class="choice" data-confirm="Yes" aria-pressed="false"><svg aria-hidden="true" width="24" height="24"><use href="#i-check"/></svg><strong>Yes, that's it</strong></button>
+                <button type="button" class="choice" data-confirm="Not quite" aria-pressed="false"><svg aria-hidden="true" width="24" height="24"><use href="#i-question"/></svg><strong>Not quite</strong></button>
+              </div>
+              <p class="sat-help" id="sat-help" hidden>No problem. Drag the photo until your roof is under the pin, or just continue. We'll double-check the address ourselves.</p>
             </div>
           </fieldset>
 
           <fieldset class="step" data-step="3">
-            <legend><h2 class="step-title">Who should we call?</h2></legend>
-            <p>On the finished site, our office would call you to confirm the time. In this demo, please use made-up details.</p>
+            <legend><h2 class="step-title">Where should we send your quote?</h2></legend>
+            <p>Your quote comes by email. We'll only call if something needs a quick question. In this demo, please use made-up details.</p>
             <div class="field" id="f-name">
               <label for="name">Your name</label>
               <input id="name" name="name" autocomplete="off" required>
               <span class="err">Please tell us your name.</span>
             </div>
+            <div class="field" id="f-email">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="off" required>
+              <span class="hint">Your quote arrives here.</span>
+              <span class="err">Please enter an email address, like name@example.com.</span>
+            </div>
             <div class="field" id="f-phone">
-              <label for="phone">Best phone number</label>
+              <label for="phone">Phone number</label>
               <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" required>
               <span class="err">Please enter a phone number with area code.</span>
             </div>
-            <div class="field" id="f-address">
-              <label for="address">Home address</label>
-              <input id="address" name="address" autocomplete="off" required>
-              <span class="hint">Street and city is plenty.</span>
-              <span class="err">Please enter the address of the home.</span>
-            </div>
-            <p class="field-label">How should we reach you?</p>
-            <div class="contact-pref" role="group" aria-label="How should we reach you">
-              <button type="button" class="choice" data-pref="Phone call" aria-pressed="true"><svg aria-hidden="true" width="24" height="24"><use href="#i-phone"/></svg><strong>Call me</strong></button>
-              <button type="button" class="choice" data-pref="Text message" aria-pressed="false"><svg aria-hidden="true" width="24" height="24"><use href="#i-msg"/></svg><strong>Text me</strong></button>
-              <button type="button" class="choice" data-pref="Email" aria-pressed="false"><svg aria-hidden="true" width="24" height="24"><use href="#i-mail"/></svg><strong>Email me</strong></button>
-            </div>
             <div class="field">
               <label for="notes">Anything else? <span class="opt">(optional)</span></label>
-              <textarea id="notes" name="notes" placeholder="For example: gate code, dog in the yard, insurance company"></textarea>
+              <textarea id="notes" name="notes" placeholder="For example: when the storm hit, where the leak is, your insurance company"></textarea>
             </div>
           </fieldset>
 
@@ -117,15 +122,17 @@
             <div class="done-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
             <h2 class="step-title" id="done-title">That's the end of the demo.</h2>
             <p id="done-when"></p>
-            <p class="demo-final"><strong>Nothing was sent, and you are not booked.</strong> To schedule a real inspection, call Campbell Roofing at <a href="tel:+17195739395">719-573-9395</a>.</p>
+            <p class="demo-final"><strong>Nothing was sent, and no quote is on its way.</strong> To get a real quote, call Campbell Roofing at <a href="tel:+17195739395">719-573-9395</a>.</p>
             <p>On the finished site, here's what would happen next:</p>
             <ol class="done-steps">
-              <li>Our office calls you to confirm the time.</li>
-              <li>An inspector walks your roof and notes anything that needs fixing.</li>
-              <li>We go over what we found, in plain language, and you decide what's next.</li>
+              <li>You get an email right away saying we have your request.</li>
+              <li>We measure your roof from satellite imagery. You don't need to be home.</li>
+              <li>Someone on our team emails you your quote and the next steps for your home.</li>
+              <li>If anything needs a closer look, or you're filing an insurance claim, you pick a time for a visit.</li>
             </ol>
+            <p class="done-behind"><a class="text-link" href="quote-workflow.html">See how the quote email comes together behind the scenes</a></p>
             <div class="done-actions">
-              <a class="btn" href="tel:+17195739395"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to book for real</a>
+              <a class="btn" href="tel:+17195739395"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call for a real quote</a>
               <button type="button" class="btn btn-ghost" id="restart">Start the demo over</button>
             </div>
           </div>

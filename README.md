@@ -10,6 +10,17 @@ To reach Campbell Roofing, call **719-573-9395** or visit their official website
 - Roofing, shingle options, gutters, insurance help, storm help, FAQ, reviews, financing, contact, and a service-area map.
 - Built to Campbell Roofing's brand guidelines (colors and type; Montserrat stands in for Gotham and for the RTCO Preizton headline face).
 
+## Quote email workflow (proposal)
+
+`quote-workflow.html` shows how the free satellite inspection could turn into a quote email faster:
+
+1. The homeowner's request arrives through a small private server (for example a Cloudflare Worker) that holds every key. An automatic "we have your request" email goes out.
+2. A team member measures the roof in their satellite tool and enters the size and price options on one review screen.
+3. Claude (Claude Opus 5.5, `claude-opus-5-5`, through Anthropic's API) drafts the email from the request, the numbers and an optional personal note, and saves it to that team member's Gmail Drafts through the Gmail API.
+4. The team member reads it, edits if needed, and sends it. Nothing is sent automatically, and prices only ever come from what the team enters.
+
+The visit link in the email points to a Google Calendar appointment schedule. The demo page fills in a fixed template; it does not call Claude.
+
 ## Next version
 
 - **Drone videos:** they play through the marketing agency's player for now. A finished site should host the original video files with a custom Campbell-branded player: silent looping previews on the cards, captions, and no third-party player.

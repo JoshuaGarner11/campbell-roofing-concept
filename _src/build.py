@@ -33,7 +33,7 @@ SPRITE = (SRC / "sprite.svg").read_text()
 
 
 def head(meta):
-    extra = '\n  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">' if "map" in meta.get("scripts", []) else ""
+    extra = '\n  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">' if {"map", "leaflet"} & set(meta.get("scripts", [])) else ""
     title = meta["title"] + (" | Campbell Roofing, Inc." if meta.get("nav") != "home" else "")
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -135,7 +135,7 @@ def svc_aside(current):
     return f"""<aside class="svc-aside">
         <div class="svc-card">
           <h2>Free inspection or estimate</h2>
-          <p>Tell us what's going on and we'll come take a look. No obligation.</p>
+          <p>Tell us what's going on and where your house is. We measure your roof from satellite and email you a quote. No obligation.</p>
           <a class="btn btn-block" href="book.html"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book online</a>
           <a class="btn btn-ghost btn-block" href="{TEL}"><svg aria-hidden="true"><use href="#i-phone"/></svg>{PHONE}</a>
           <p class="svc-hours">Mon–Fri, 8 am–5 pm</p>
@@ -154,6 +154,8 @@ def footer(meta):
     scripts = '<script src="app.js"></script>'
     if "map" in meta.get("scripts", []):
         scripts += '\n<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>\n<script src="map.js"></script>'
+    elif "leaflet" in meta.get("scripts", []):
+        scripts += '\n<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>'
     cta_hidden = ' hidden' if meta.get("nav") == "book" else ""
     return f"""
 <footer class="site-footer">
@@ -215,7 +217,7 @@ def footer(meta):
 
 <div class="action-bar" role="region" aria-label="Quick actions">
   <a class="btn btn-light" href="{TEL}"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call us</a>
-  <a class="btn" href="book.html"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book visit</a>
+  <a class="btn" href="book.html"><svg aria-hidden="true"><use href="#i-cal"/></svg>Free inspection</a>
 </div>
 
 <div class="storm-mode" id="storm-mode" role="dialog" aria-modal="true" aria-labelledby="storm-title">

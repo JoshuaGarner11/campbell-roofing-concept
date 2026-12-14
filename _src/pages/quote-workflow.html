@@ -1,0 +1,132 @@
+<!--@ {"title": "Quote Email Workflow (Proposal)", "desc": "A proposal for Campbell Roofing: Claude drafts each quote email from the homeowner's request and your measurements, and a team member reviews and sends it.", "nav": "", "crumbs": [["Quote email workflow", null]], "hero": {"img": "new-roof-wide.jpg", "h1": "From request to quote email, with a person signing off.", "lede": "A proposal for Campbell's team: Claude drafts each quote email from the homeowner's request and your measurements. Someone on your team reads it, edits it if needed, and sends it.", "actions": false}} -->
+
+  <section class="section" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="flow-title">Four steps, and only one of them is typing.</h2>
+        <p class="lede">The homeowner hears from you right away, and the quote email arrives as soon as the roof is measured.</p>
+      </div>
+      <ol class="steps-row">
+        <li><span class="step-num">1</span><h3>The homeowner asks</h3><p>They pick what's going on, check their house on the satellite photo, and leave an email. An automatic "we have your request" email goes out right away.</p></li>
+        <li><span class="step-num">2</span><h3>You measure</h3><p>Measure the roof in your satellite tool as you do today, then type the size and your price options into one short screen.</p></li>
+        <li><span class="step-num">3</span><h3>Claude drafts the email</h3><p>It writes in Campbell's voice, uses the homeowner's own words and your numbers, and adds next steps for their home.</p></li>
+        <li><span class="step-num">4</span><h3>You read it and send it</h3><p>The draft lands in your Gmail Drafts. Change anything you like, then press Send. Nothing goes out on its own.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="try-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="try-title">Try the review screen.</h2>
+        <p class="lede">This is the one screen your team would use. The request below is made up for the demo, and nothing is sent.</p>
+      </div>
+      <div class="qw-grid">
+        <div class="qw-panel">
+          <div class="qw-request">
+            <p class="qw-label">New request · sample, made up for this demo</p>
+            <h3>Pat Rivera, a house in Briargate</h3>
+            <dl>
+              <dt>What's going on</dt><dd>Hail damage</dd>
+              <dt>Map check</dt><dd>Confirmed on the satellite photo</dd>
+              <dt>Their note</dt><dd id="qw-their-note">Hail Tuesday night. Lots of granules in the downspouts.</dd>
+            </dl>
+          </div>
+
+          <form id="qw-form" novalidate>
+            <h3 class="qw-form-title">Your measurements and prices</h3>
+            <div class="field-row">
+              <div class="field" id="qf-squares">
+                <label for="qw-squares">Roof size (squares)</label>
+                <input id="qw-squares" type="number" inputmode="decimal" min="1" step="0.1" required>
+                <span class="err">Enter the roof size.</span>
+              </div>
+              <div class="field">
+                <label for="qw-pitch">Pitch <span class="opt">(optional)</span></label>
+                <select id="qw-pitch"><option value="">Not sure</option><option>4/12</option><option>5/12</option><option>6/12</option><option>7/12</option><option>8/12</option><option>9/12</option><option>10/12 or steeper</option></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="qw-a-name">Option 1</label>
+                <input id="qw-a-name" value="Class 4 impact-resistant shingles">
+              </div>
+              <div class="field" id="qf-a-price">
+                <label for="qw-a-price">Price ($)</label>
+                <input id="qw-a-price" type="number" inputmode="numeric" min="1" step="1" required>
+                <span class="err">Enter a price. Claude never makes one up.</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="qw-b-name">Option 2 <span class="opt">(optional)</span></label>
+                <input id="qw-b-name" value="Architectural shingles">
+              </div>
+              <div class="field">
+                <label for="qw-b-price">Price ($) <span class="opt">(optional)</span></label>
+                <input id="qw-b-price" type="number" inputmode="numeric" min="1" step="1">
+              </div>
+            </div>
+            <div class="field">
+              <label for="qw-note">A personal note <span class="opt">(optional)</span></label>
+              <textarea id="qw-note" placeholder="Anything you noticed or want to say. For example: the north side took the worst of it."></textarea>
+            </div>
+            <div class="field">
+              <label for="qw-from">Sent by</label>
+              <select id="qw-from"><option>Josh</option><option>Don</option><option>Blake</option></select>
+            </div>
+            <div class="qw-actions">
+              <button type="submit" class="btn"><svg aria-hidden="true"><use href="#i-msg"/></svg>Draft the email</button>
+              <button type="button" class="link-btn" id="qw-sample">Fill in sample numbers</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="qw-email" id="qw-email" aria-live="polite">
+          <div class="qw-empty" id="qw-empty">
+            <svg aria-hidden="true"><use href="#i-mail"/></svg>
+            <p>Enter the roof size and at least one price, then press <strong>Draft the email</strong>.</p>
+          </div>
+          <div class="qw-draft" id="qw-draft" hidden>
+            <p class="qw-flag">Sample draft. In the finished version, Claude writes each email fresh from the request, your numbers and your note. This demo fills in a fixed template.</p>
+            <div class="qw-head">
+              <p><span>To</span> pat@example.com</p>
+              <p><span>From</span> <b id="qw-from-line"></b>, Campbell Roofing</p>
+              <p><span>Subject</span> Your free roof quote from Campbell Roofing</p>
+            </div>
+            <div class="qw-body" id="qw-body" contenteditable="true" spellcheck="true" aria-label="Email draft, editable"></div>
+            <p class="qw-edit-hint">Click anywhere in the email to change it before sending.</p>
+            <div class="qw-send">
+              <button type="button" class="btn" id="qw-approve"><svg aria-hidden="true"><use href="#i-check"/></svg>Approve and send</button>
+            </div>
+            <p class="qw-sent" id="qw-sent" hidden tabindex="-1"><strong>Demo: nothing was sent.</strong> In the finished version, this sends from <span id="qw-sent-from"></span>'s own Gmail, and the homeowner can reply straight to them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="human-title">
+    <div class="wrap split split-top">
+      <div>
+        <h2 id="human-title">What stays human.</h2>
+        <ul class="check-list">
+          <li>Prices come only from your measurements and your pricing. If a number is missing, the draft stops and asks.</li>
+          <li>Every quote email is read and sent by a real person, from their own inbox, under their own name.</li>
+          <li>The instant "we have your request" email is plainly automatic and doesn't pretend to be a person.</li>
+          <li>Claude sees only what the homeowner typed and what your team enters on the review screen.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 id="build-title">What it takes to build.</h2>
+        <ol class="num-list">
+          <li><span><strong>A small private server.</strong> It receives the form and holds every key, for example a Cloudflare Worker. Nothing secret lives in the website.</span></li>
+          <li><span><strong>Where requests land.</strong> A new lead in AccuLynx, or a shared inbox.</span></li>
+          <li><span><strong>The review screen.</strong> A private page your team signs in to with Google.</span></li>
+          <li><span><strong>The draft.</strong> The screen asks Claude, through Anthropic's API, to write the email, then saves it to the sender's Gmail Drafts with Google's Gmail API.</span></li>
+          <li><span><strong>The visit link.</strong> A Google Calendar appointment schedule, so homeowners pick a visit time on their own.</span></li>
+        </ol>
+        <p class="callout">Before it goes live: your Google Workspace admin approves Gmail access, you set up an Anthropic API account, and the privacy policy says where homeowners' details go.</p>
+      </div>
+    </div>
+  </section>

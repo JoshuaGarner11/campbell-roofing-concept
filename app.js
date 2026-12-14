@@ -119,41 +119,7 @@
   const progressFill = $('#progress-fill');
   const progressLabel = $('#progress-label');
   const leakAlert = $('#leak-alert');
-  const state = { step: 1, issue: null, day: null, dayLabel: null, time: null, pref: 'Phone call' };
-
-  const fmtDay = (d) => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-
-  // Upcoming weekdays (office is Mon–Fri), starting tomorrow.
-  const dayStrip = $('#day-strip');
-  const buildDays = (count) => {
-    dayStrip.innerHTML = '';
-    const d = new Date(); d.setHours(0, 0, 0, 0);
-    let made = 0;
-    while (made < count) {
-      d.setDate(d.getDate() + 1);
-      const wd = d.getDay();
-      if (wd === 0 || wd === 6) continue;
-      const day = new Date(d);
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'day';
-      b.setAttribute('aria-pressed', String(state.day && state.day.getTime() === day.getTime()));
-      b.setAttribute('aria-label', fmtDay(day));
-      b.innerHTML = `<small>${day.toLocaleDateString('en-US', { weekday: 'short' })}</small><strong>${day.getDate()}</strong><span>${day.toLocaleDateString('en-US', { month: 'short' })}</span>`;
-      b.addEventListener('click', () => {
-        state.day = day; state.dayLabel = fmtDay(day);
-        $$('.day', dayStrip).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-        validate();
-      });
-      dayStrip.appendChild(b);
-      made++;
-    }
-  };
-  buildDays(5);
-  $('#more-days').addEventListener('click', (e) => {
-    const more = dayStrip.children.length <= 5;
-    buildDays(more ? 10 : 5);
-    e.currentTarget.textContent = more ? 'Show fewer days' : 'Show more days';
-  });
+  const state = { step: 1, issue: null, confirmed: null, spot: null };
 
   const pressGroup = (selector, attr, key, after) => {
     $$(selector, form).forEach(btn => btn.addEventListener('click', () => {
@@ -164,26 +130,67 @@
     }));
   };
   pressGroup('[data-issue]', 'issue', 'issue', () => leakAlert.classList.toggle('show', state.issue === 'Leak inside'));
-  pressGroup('[data-time]', 'time', 'time');
-  pressGroup('[data-pref]', 'pref', 'pref');
+  pressGroup('[data-confirm]', 'confirm', 'confirmed', () => { $('#sat-help').hidden = state.confirmed !== 'Not quite'; });
 
   const fields = {
-    name: { el: $('#name'), ok: v => v.trim().length > 1 },
-    phone: { el: $('#phone'), ok: v => v.replace(/\D/g, '').length >= 10 },
-    address: { el: $('#address'), ok: v => v.trim().length > 4 },
+    address: { el: $('#address'), ok: v => v.trim().length > 4, step: 2 },
+    name: { el: $('#name'), ok: v => v.trim().length > 1, step: 3 },
+    email: { el: $('#email'), ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), step: 3 },
+    phone: { el: $('#phone'), ok: v => v.replace(/\D/g, '').length >= 10, step: 3 },
   };
   fmtPhone(fields.phone.el);
   Object.values(fields).forEach(f => {
-    f.el.addEventListener('input', () => { if (f.ok(f.el.value)) f.el.closest('.field').classList.remove('invalid'); validate(); });
+    f.el.addEventListener('input', () => { if (f.ok(f.el.value)) f.el.closest('.field').classList.remove('invalid'); });
     f.el.addEventListener('blur', () => f.el.closest('.field').classList.toggle('invalid', !f.ok(f.el.value) && f.el.value !== ''));
   });
 
-  const stepValid = () => {
-    if (state.step === 1) return !!state.issue;
-    if (state.step === 2) return !!state.day && !!state.time;
-    if (state.step === 3) return true; // Next shows errors under each field instead of staying grey.
-    return true;
+  /* Satellite check: look up the address, show the roof under a fixed pin. */
+  const sat = $('#sat'), satStatus = $('#sat-status'), findBtn = $('#find-house');
+  let satMap = null;
+  const resetSat = () => {
+    sat.hidden = true; satStatus.textContent = ''; state.confirmed = null; state.spot = null;
+    $$('[data-confirm]', form).forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $('#sat-help').hidden = true;
   };
+  const findHouse = async () => {
+    const q = fields.address.el.value.trim();
+    if (!fields.address.ok(q)) { fields.address.el.closest('.field').classList.add('invalid'); fields.address.el.focus(); return; }
+    fields.address.el.closest('.field').classList.remove('invalid');
+    resetSat();
+    if (!window.L) { satStatus.textContent = "The map couldn't load right now. That's okay: continue, and we'll look up the address ourselves."; return; }
+    findBtn.disabled = true; satStatus.textContent = 'Looking up the address…';
+    try {
+      const query = /\b(co|colorado)\b/i.test(q) ? q : `${q}, Colorado`;
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(query)}`;
+      const res = await fetch(url, { headers: { 'Accept-Language': 'en' } });
+      const hit = (await res.json())[0];
+      if (!hit) { satStatus.textContent = "We couldn't find that address on the map. That's okay: continue, and we'll look it up ourselves."; return; }
+      sat.hidden = false;
+      const at = [+hit.lat, +hit.lon];
+      if (!satMap) {
+        satMap = L.map('sat-map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true });
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19,
+          attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics &middot; Address search &copy; OpenStreetMap contributors',
+        }).addTo(satMap);
+        satMap.on('moveend', () => { const c = satMap.getCenter(); state.spot = [c.lat, c.lng]; });
+      }
+      satMap.invalidateSize();
+      satMap.setView(at, 19);
+      state.spot = at;
+      satStatus.textContent = 'Found it. Check the photo below.';
+    } catch (e) {
+      satStatus.textContent = "We couldn't reach the map just now. That's okay: continue, and we'll look up the address ourselves.";
+    } finally {
+      findBtn.disabled = false;
+    }
+  };
+  findBtn.addEventListener('click', findHouse);
+  fields.address.el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); findHouse(); } });
+  fields.address.el.addEventListener('input', () => { if (!sat.hidden) resetSat(); });
+  $('#try-office').addEventListener('click', () => { fields.address.el.value = '5027 List Dr, Colorado Springs, CO'; findHouse(); });
+
+  const stepValid = () => (state.step === 1 ? !!state.issue : true); // later steps show errors under each field
   const validate = () => { nextBtn.disabled = !stepValid(); };
 
   const labels = { 1: 'Next', 2: 'Next', 3: 'Review my request', 4: 'Finish the demo' };
@@ -201,6 +208,7 @@
     wizNav.style.display = n === 5 ? 'none' : '';
     nextBtn.innerHTML = `${labels[n] || 'Next'}<svg aria-hidden="true"><use href="#i-chev"/></svg>`;
     validate();
+    if (n === 2 && satMap) setTimeout(() => satMap.invalidateSize(), 50);
     const top = $('#wizard').getBoundingClientRect().top;
     if (top < 80) $('#wizard').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     const focusTarget = n === 5 ? $('#done') : steps.find(s => +s.dataset.step === n)?.querySelector('.step-title');
@@ -209,45 +217,47 @@
 
   const esc = (s) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const buildSummary = () => {
+    const where = fields.address.el.value.trim() + (state.confirmed === 'Yes' ? ' (checked on the map)' : '');
     const rows = [
-      ['What happened', state.issue],
-      ['Day', state.dayLabel],
-      ['Time', state.time],
+      ["What's going on", state.issue],
+      ['Address', where],
       ['Name', fields.name.el.value],
+      ['Email', fields.email.el.value],
       ['Phone', fields.phone.el.value],
-      ['Address', fields.address.el.value],
-      ['Reach me by', state.pref],
     ];
     const notes = $('#notes').value.trim();
     if (notes) rows.push(['Notes', notes]);
     $('#summary').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || '')}</dd>`).join('');
   };
 
+  const checkStep = (n) => {
+    let firstBad = null;
+    Object.values(fields).filter(f => f.step === n).forEach(f => {
+      const bad = !f.ok(f.el.value);
+      f.el.closest('.field').classList.toggle('invalid', bad);
+      if (bad && !firstBad) firstBad = f.el;
+    });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  };
+
   nextBtn.addEventListener('click', () => {
-    if (state.step === 3) {
-      let firstBad = null;
-      Object.values(fields).forEach(f => {
-        const bad = !f.ok(f.el.value);
-        f.el.closest('.field').classList.toggle('invalid', bad);
-        if (bad && !firstBad) firstBad = f.el;
-      });
-      if (firstBad) { firstBad.focus(); return; }
-      buildSummary();
-    }
+    if ((state.step === 2 || state.step === 3) && !checkStep(state.step)) return;
+    if (state.step === 3) buildSummary();
     if (state.step === 4) {
-      // Design concept: nothing is sent anywhere, and nothing is booked.
-      $('#done-when').textContent = `In the demo you picked ${state.dayLabel}, ${state.time.toLowerCase()}.`;
+      // Design concept: nothing is sent anywhere.
+      $('#done-when').textContent = `In the demo, you asked about ${fields.address.el.value.trim()}.`;
     }
     go(state.step + 1, 1);
   });
   backBtn.addEventListener('click', () => go(state.step - 1, -1));
   $('#restart').addEventListener('click', () => {
     form.reset();
-    Object.assign(state, { issue: null, day: null, dayLabel: null, time: null, pref: 'Phone call' });
-    $$('[data-issue],[data-time]', form).forEach(b => b.setAttribute('aria-pressed', 'false'));
-    $$('[data-pref]', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pref === 'Phone call')));
+    Object.assign(state, { issue: null });
+    $$('[data-issue]', form).forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $$('.field.invalid', form).forEach(f => f.classList.remove('invalid'));
     leakAlert.classList.remove('show');
-    buildDays(5);
+    resetSat();
     go(1, -1);
   });
 
@@ -376,4 +386,71 @@ document.querySelectorAll('.video[data-yt]').forEach(v => {
   dlg.querySelector('[data-cinema-close]').addEventListener('click', close);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+})();
+
+/* ---------- Quote workflow demo (quote-workflow.html): fixed template, nothing sent ---------- */
+(() => {
+  const form = document.getElementById('qw-form');
+  if (!form) return;
+  const $id = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const money = (v) => '$' + Math.round(+v).toLocaleString('en-US');
+  const need = [
+    { el: $id('qw-squares'), wrap: $id('qf-squares') },
+    { el: $id('qw-a-price'), wrap: $id('qf-a-price') },
+  ];
+  need.forEach(n => n.el.addEventListener('input', () => { if (+n.el.value > 0) n.wrap.classList.remove('invalid'); }));
+
+  $id('qw-sample').addEventListener('click', () => {
+    $id('qw-squares').value = '28';
+    $id('qw-pitch').value = '6/12';
+    $id('qw-a-price').value = '21500';
+    $id('qw-b-price').value = '17900';
+    $id('qw-note').value = 'The north side took the worst of it.';
+    need.forEach(n => n.wrap.classList.remove('invalid'));
+    $id('qw-squares').focus();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let bad = null;
+    need.forEach(n => { const off = !(+n.el.value > 0); n.wrap.classList.toggle('invalid', off); if (off && !bad) bad = n.el; });
+    if (bad) { bad.focus(); return; }
+
+    const from = $id('qw-from').value;
+    const pitch = $id('qw-pitch').value;
+    const opts = [[$id('qw-a-name').value.trim() || 'Option 1', $id('qw-a-price').value]];
+    if (+$id('qw-b-price').value > 0) opts.push([$id('qw-b-name').value.trim() || 'Option 2', $id('qw-b-price').value]);
+    const note = $id('qw-note').value.trim();
+    const sample = $id('qw-a-price').value === '21500';
+
+    $id('qw-body').innerHTML = `
+      <p>Hi Pat,</p>
+      <p>Thanks for reaching out after Tuesday night's hail, and for the note about the granules in your downspouts. That's one of the first things we look for after a storm.</p>
+      <p>We measured your roof from satellite imagery. It's about ${esc($id('qw-squares').value)} squares${pitch ? `, with a ${esc(pitch)} pitch` : ''}.${note ? ' ' + esc(note) : ''}</p>
+      <p>${opts.length > 1 ? 'Here are two ways to go:' : "Here's what we'd recommend:"}</p>
+      <ul>${opts.map(([n, p]) => `<li><strong>${esc(n)}</strong>: ${money(p)}</li>`).join('')}</ul>
+      ${sample ? '<p class="qw-sample-note">(Sample numbers for the demo, not Campbell prices.)</p>' : ''}
+      <p><strong>Next steps for your home</strong></p>
+      <ol>
+        <li>Reply to this email with any questions, or call me at 719-573-9395.</li>
+        <li>If you're thinking about an insurance claim, let's look closer in person first. <span class="qw-fakebtn" title="In the finished version, this opens Campbell's Google Calendar booking page">Pick a visit time</span></li>
+        <li>Want to spread out the cost? <a href="financing.html">See financing options</a>.</li>
+      </ol>
+      <p>Thanks for considering a family business,<br>${esc(from)}<br>Campbell Roofing · 719-573-9395</p>`;
+    $id('qw-from-line').textContent = from;
+    $id('qw-sent-from').textContent = from;
+    $id('qw-empty').hidden = true;
+    $id('qw-draft').hidden = false;
+    $id('qw-sent').hidden = true;
+    $id('qw-approve').hidden = false;
+    $id('qw-email').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  });
+
+  $id('qw-approve').addEventListener('click', () => {
+    $id('qw-approve').hidden = true;
+    const sent = $id('qw-sent');
+    sent.hidden = false;
+    sent.focus();
+  });
 })();
