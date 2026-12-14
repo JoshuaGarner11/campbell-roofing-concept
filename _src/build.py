@@ -128,6 +128,25 @@ def page_hero(meta):
 """
 
 
+CERTS = """<div class="certs" aria-label="Certifications">
+        <div class="cert-lead">
+          <article class="cert-card">
+            <div class="cert-logo"><img src="img/cert-gaf-master-elite.jpg" alt="GAF Master Elite contractor logo" loading="lazy"></div>
+            <div><h3>GAF Master Elite</h3><p>Lets us offer GAF's Silver Pledge and Golden Pledge warranties, with 10 or 25 years of workmanship coverage.</p></div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-logo"><img src="img/cert-owens-corning-platinum.jpg" alt="Owens Corning Platinum Preferred contractor logo" loading="lazy"></div>
+            <div><h3>Owens Corning Platinum Preferred</h3><p>Lets us offer extended workmanship warranties backed by Owens Corning.</p></div>
+          </article>
+        </div>
+        <div class="cert-also">
+          <p>Also recognized by</p>
+          <img src="img/cert-contractor-connection.jpg" alt="Contractor Connection" loading="lazy">
+          <img src="img/cert-gaf-roof-for-troops.jpg" alt="GAF Roofs for Troops" loading="lazy">
+        </div>
+      </div>"""
+
+
 def svc_aside(current):
     items = "\n".join(
         f'          <li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{l}<svg aria-hidden="true"><use href="#i-chev"/></svg></a></li>'
@@ -275,6 +294,7 @@ def build():
         body = text[m.end():]
         body = re.sub(r"\{\{svc_aside\}\}", lambda _: svc_aside(p.name), body)
         body = body.replace("{{google_rating}}", (SRC / "google-rating.html").read_text())
+        body = body.replace("{{certs}}", CERTS)
         out = head(meta) + "\n" + header(meta.get("nav")) + '\n<main id="main">' + page_hero(meta) + body + "</main>\n" + footer(meta)
         (ROOT / p.name).write_text(out)
         print("built", p.name)
