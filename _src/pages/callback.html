@@ -1,0 +1,39 @@
+<!--@ {"title": "Have Us Call You", "desc": "Leave your name and phone number and Campbell Roofing's office will call you back.", "nav": "contact", "crumbs": [["Contact", "contact.html"], ["Have us call you", null]], "hero": {"img": "blue-house-close.jpg", "eyebrow": "Have us call you", "h1": "Leave your number. We'll call you back.", "lede": "The simplest way to reach us. Just your name and phone number.", "actions": false}} -->
+
+  <section class="section" aria-labelledby="cb-title">
+    <div class="wrap form-layout">
+      <div class="form-card">
+        <h2 id="cb-title">Request a call back</h2>
+        <p class="demo-banner" role="note"><svg aria-hidden="true" width="20" height="20"><use href="#i-question"/></svg><span><strong>This is a design concept.</strong> This form doesn't send. To reach Campbell, call <a href="tel:+17195739395">719-573-9395</a>.</span></p>
+        <form class="simple-form" data-demo-form novalidate>
+          <div class="field" id="cb-f-name">
+            <label for="cb-name">Your name</label>
+            <input id="cb-name" name="name" autocomplete="off" required>
+            <span class="err">Please tell us your name.</span>
+          </div>
+          <div class="field" id="cb-f-phone">
+            <label for="cb-phone">Phone number</label>
+            <input id="cb-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" required data-phone>
+            <span class="err">Please enter a phone number with area code.</span>
+          </div>
+          <div class="field">
+            <label for="cb-what">What's going on? <span class="opt">(optional)</span></label>
+            <textarea id="cb-what" name="what" placeholder="For example: we had hail last night"></textarea>
+          </div>
+          <button type="submit" class="btn btn-xl btn-block">Finish the demo</button>
+        </form>
+        <div class="demo-done" hidden tabindex="-1">
+          <h3>That's the end of the demo.</h3>
+          <p><strong>Nothing was sent.</strong> On the finished site, Campbell's office would call you back during business hours. To talk to them now, call <a href="tel:+17195739395">719-573-9395</a>.</p>
+        </div>
+      </div>
+      <aside class="form-aside">
+        <h2 class="h3">Prefer to call now?</h2>
+        <a class="call-card" href="tel:+17195739395">
+          <span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <span><small>Call the office</small><strong>719-573-9395</strong><span>Mon–Fri, 8 am–5 pm</span></span>
+        </a>
+        <p>Ready to pick a day? <a class="text-link" href="book.html">Book a free inspection</a></p>
+      </aside>
+    </div>
+  </section>

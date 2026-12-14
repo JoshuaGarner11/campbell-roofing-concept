@@ -1,0 +1,140 @@
+<!--@ {"title": "Book a Free Roof Inspection", "desc": "Book a free roof inspection with Campbell Roofing in three quick steps, or call 719-573-9395.", "nav": "book"} -->
+
+  <section class="section book book-page" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <nav class="crumbs crumbs-dark" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li> <li aria-current="page">Book an inspection</li></ol></nav>
+    </div>
+    <div class="wrap book-grid">
+      <div class="book-aside">
+        <h1 id="book-title" class="h2">Three questions, and you're on the schedule.</h1>
+        <p class="lede">No account, no long form. Pick what happened, pick a day, tell us where you live. Our office calls to confirm.</p>
+        <a class="call-card" href="tel:+17195739395">
+          <span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <span><small>Prefer the phone?</small><strong>719-573-9395</strong><span>Mon–Fri, 8 am–5 pm</span></span>
+        </a>
+        <ul class="book-promises">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The inspection is free, with no obligation.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>We never ask you to sign a contingency contract.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Filing an insurance claim is always your decision.</span></li>
+        </ul>
+      </div>
+
+      <div class="wizard" id="wizard">
+        <p class="demo-banner" role="note"><svg aria-hidden="true" width="20" height="20"><use href="#i-question"/></svg><span><strong>This is a design concept.</strong> The form shows how booking would work, but nothing is sent. To book a real inspection, call <a href="tel:+17195739395">719-573-9395</a>.</span></p>
+        <div class="progress" aria-hidden="true">
+          <span class="progress-label" id="progress-label">Step 1 of 3</span>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+
+        <form id="book-form" novalidate>
+          <fieldset class="step is-active" data-step="1">
+            <legend><h2 class="step-title">What happened?</h2></legend>
+            <p>Choose the closest match. It helps us send the right person.</p>
+            <div class="choice-grid" role="group" aria-label="What happened">
+              <button type="button" class="choice" data-issue="Hail damage" data-key="hail" aria-pressed="false">
+                <span class="ico"><svg aria-hidden="true"><use href="#i-hail"/></svg></span>
+                <div><strong>Hail</strong><span>Dents, bruised shingles, granules in the gutters</span></div>
+              </button>
+              <button type="button" class="choice" data-issue="Wind damage" data-key="wind" aria-pressed="false">
+                <span class="ico"><svg aria-hidden="true"><use href="#i-wind"/></svg></span>
+                <div><strong>Wind</strong><span>Missing, lifted or curling shingles</span></div>
+              </button>
+              <button type="button" class="choice" data-issue="Leak inside" data-key="leak" aria-pressed="false">
+                <span class="ico"><svg aria-hidden="true"><use href="#i-drop"/></svg></span>
+                <div><strong>A leak inside</strong><span>Ceiling stain, drips, bubbling paint</span></div>
+              </button>
+              <button type="button" class="choice" data-issue="Not sure / general check" data-key="unsure" aria-pressed="false">
+                <span class="ico"><svg aria-hidden="true"><use href="#i-question"/></svg></span>
+                <div><strong>Not sure</strong><span>Just want someone to look it over</span></div>
+              </button>
+            </div>
+            <div class="leak-alert" id="leak-alert" role="alert">
+              <h3>Water coming in? Do this first.</h3>
+              <ol>
+                <li>Put a bucket or towels under the drip to catch the water.</li>
+                <li>If a ceiling spot is wet and bulging, poke a small hole in the center so the water drains into the bucket instead of spreading.</li>
+                <li>Broken skylight or window? That needs attention right away. Call us.</li>
+              </ol>
+              <a class="btn" href="tel:+17195739395"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 719-573-9395 now</a>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend><h2 class="step-title">When can we come by?</h2></legend>
+            <p>Pick a day and a part of the day. You don't need to be home for a roof inspection, but you're welcome to be.</p>
+            <div class="day-strip" id="day-strip" role="group" aria-label="Choose a day"></div>
+            <button type="button" class="more-days" id="more-days">Show more days</button>
+            <div class="time-row" role="group" aria-label="Choose a time of day">
+              <button type="button" class="choice" data-time="Morning (8 am–12 pm)" aria-pressed="false">
+                <span class="ico"><svg aria-hidden="true"><use href="#i-sun"/></svg></span>
+                <div><strong>Morning</strong><span>8 am to noon</span></div>
+              </button>
+              <button type="button" class="choice" data-time="Afternoon (12–5 pm)" aria-pressed="false">
+                <span class="ico"><svg aria-hidden="true"><use href="#i-sunset"/></svg></span>
+                <div><strong>Afternoon</strong><span>Noon to 5 pm</span></div>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend><h2 class="step-title">Who should we call?</h2></legend>
+            <p>On the finished site, our office would call you to confirm the time. In this demo, please use made-up details.</p>
+            <div class="field" id="f-name">
+              <label for="name">Your name</label>
+              <input id="name" name="name" autocomplete="off" required>
+              <span class="err">Please tell us your name.</span>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="phone">Best phone number</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" required>
+              <span class="err">Please enter a phone number with area code.</span>
+            </div>
+            <div class="field" id="f-address">
+              <label for="address">Home address</label>
+              <input id="address" name="address" autocomplete="off" required>
+              <span class="hint">Street and city is plenty.</span>
+              <span class="err">Please enter the address of the home.</span>
+            </div>
+            <p class="field-label">How should we reach you?</p>
+            <div class="contact-pref" role="group" aria-label="How should we reach you">
+              <button type="button" class="choice" data-pref="Phone call" aria-pressed="true"><svg aria-hidden="true" width="24" height="24"><use href="#i-phone"/></svg><strong>Call me</strong></button>
+              <button type="button" class="choice" data-pref="Text message" aria-pressed="false"><svg aria-hidden="true" width="24" height="24"><use href="#i-msg"/></svg><strong>Text me</strong></button>
+              <button type="button" class="choice" data-pref="Email" aria-pressed="false"><svg aria-hidden="true" width="24" height="24"><use href="#i-mail"/></svg><strong>Email me</strong></button>
+            </div>
+            <div class="field">
+              <label for="notes">Anything else? <span class="opt">(optional)</span></label>
+              <textarea id="notes" name="notes" placeholder="For example: gate code, dog in the yard, insurance company"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="step" data-step="4">
+            <h2 class="step-title">Does this look right?</h2>
+            <p>Check it over, then tap the red button.</p>
+            <div class="summary"><dl id="summary"></dl></div>
+          </div>
+
+          <div class="step done" data-step="5" tabindex="-1" id="done">
+            <div class="done-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+            <h2 class="step-title" id="done-title">That's the end of the demo.</h2>
+            <p id="done-when"></p>
+            <p class="demo-final"><strong>Nothing was sent, and you are not booked.</strong> To schedule a real inspection, call Campbell Roofing at <a href="tel:+17195739395">719-573-9395</a>.</p>
+            <p>On the finished site, here's what would happen next:</p>
+            <ol class="done-steps">
+              <li>Our office calls you to confirm the time.</li>
+              <li>An inspector walks your roof and notes anything that needs fixing.</li>
+              <li>We go over what we found, in plain language, and you decide what's next.</li>
+            </ol>
+            <div class="done-actions">
+              <a class="btn" href="tel:+17195739395"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to book for real</a>
+              <button type="button" class="btn btn-ghost" id="restart">Start the demo over</button>
+            </div>
+          </div>
+
+          <div class="wizard-nav" id="wizard-nav">
+            <button type="button" class="back-btn" id="back" hidden><svg aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+            <button type="button" class="btn" id="next" disabled>Next<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>

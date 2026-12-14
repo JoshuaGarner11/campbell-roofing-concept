@@ -1,0 +1,29 @@
+<!--@ {"title": "Service Area Map", "desc": "Campbell Roofing serves Colorado Springs and the Front Range, from Longmont to Pueblo and out to Limon. Check your town on the map.", "nav": "about", "crumbs": [["Service area", null]], "scripts": ["map"], "hero": {"img": "mountains-wide.jpg", "eyebrow": "Service area", "h1": "From Longmont to Pueblo, and out to Limon.", "lede": "Type your town to check, or tap any dot on the map. Our office is in northwest Colorado Springs.", "actions": false}} -->
+
+  <section class="section areas-map" id="areas" aria-labelledby="areas-title">
+    <div class="wrap">
+      <h2 id="areas-title" class="visually-hidden">Service area map</h2>
+      <div class="map-shell">
+        <div class="map-panel">
+          <form id="town-form" class="town-form" autocomplete="off">
+            <label for="town-input">Do you serve my town?</label>
+            <div class="town-row">
+              <input id="town-input" list="town-options" placeholder="Your town" enterkeyhint="search">
+              <button type="submit" class="btn">Check</button>
+            </div>
+            <datalist id="town-options"></datalist>
+          </form>
+          <p class="town-result" id="town-result" aria-live="polite"></p>
+          <div class="map-quick">
+            <button type="button" class="btn btn-ghost" id="map-office"><svg aria-hidden="true"><use href="#i-pin"/></svg>Our office</button>
+            <button type="button" class="btn btn-ghost" id="map-all">See all towns</button>
+          </div>
+          <div class="town-list" id="town-list" aria-label="Towns we serve, by region"></div>
+        </div>
+        <div class="map-frame-live">
+          <div id="service-map" role="region" aria-label="Map of Campbell Roofing's office and service area"></div>
+        </div>
+      </div>
+      <p class="note">Don't see your town? <a class="text-link" href="tel:+17195739395">Call 719-573-9395</a>. We'd be happy to talk about a free inspection. Distances are straight-line miles from our office.</p>
+    </div>
+  </section>
